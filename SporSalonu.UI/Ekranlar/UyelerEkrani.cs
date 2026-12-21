@@ -24,6 +24,8 @@ namespace SporSalonu.UI.Ekranlar
         public string Baslik => "Üyeler";
         public bool YeniDestekleniyor => true;
         public bool SecimVar => SeciliUye != null;
+        public bool DuzenlemeDestekleniyor => true;
+        public bool SilmeDestekleniyor => true;
 
         private Uye? SeciliUye
         {
@@ -102,6 +104,11 @@ namespace SporSalonu.UI.Ekranlar
             grid.ExportToXlsx(dosyaYolu);
         }
 
+        public void PdfAktar(string dosyaYolu)
+        {
+            PdfYazici.TabloKaydet(grid, "Üye Listesi", dosyaYolu);
+        }
+
         private void SatiriSec(int id)
         {
             int satir = gorunum.LocateByValue("Id", id);
@@ -116,7 +123,6 @@ namespace SporSalonu.UI.Ekranlar
                 e.Value = uye.Yas(DateOnly.FromDateTime(DateTime.Today));
         }
 
-        // Pasif üyeler soluk görünür
         // Enum değerleri ekranda Türkçe karakterlerle görünsün (Kadin -> Kadın)
         private void gorunum_CustomColumnDisplayText(object? sender, DevExpress.XtraGrid.Views.Base.CustomColumnDisplayTextEventArgs e)
         {
@@ -124,6 +130,7 @@ namespace SporSalonu.UI.Ekranlar
                 e.DisplayText = Metinler.Cinsiyet(cinsiyet);
         }
 
+        // Pasif üyeler soluk görünür
         private void gorunum_RowStyle(object? sender, RowStyleEventArgs e)
         {
             if (gorunum.GetRow(e.RowHandle) is Uye { Aktif: false })

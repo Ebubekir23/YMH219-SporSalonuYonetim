@@ -14,6 +14,14 @@ namespace SporSalonu.UI
 
             Ikonlar.Ata(btnOzet, "business objects/bo_dashboard.svg");
             Ikonlar.Ata(btnUyeler, "outlook inspired/customers.svg");
+            Ikonlar.Ata(btnUyelikler, "icon builder/business_creditcard.svg");
+            Ikonlar.Ata(btnGirisCikis, "icon builder/actions_clock.svg");
+            Ikonlar.Ata(btnDersler, "scheduling/calendar.svg");
+            Ikonlar.Ata(btnAntrenorler, "outlook inspired/employees.svg");
+            Ikonlar.Ata(btnOlcumler, "icon builder/business_linearchart.svg");
+            Ikonlar.Ata(btnProgram, "icon builder/business_idea.svg");
+            Ikonlar.Ata(btnRaporlar, "business objects/bo_report.svg");
+            Ikonlar.Ata(btnPdf, "export/exporttopdf.svg");
             Ikonlar.Ata(btnYeni, "actions/new.svg");
             Ikonlar.Ata(btnDuzenle, "icon builder/actions_edit.svg");
             Ikonlar.Ata(btnSil, "icon builder/actions_delete.svg");
@@ -58,10 +66,11 @@ namespace SporSalonu.UI
         {
             IKayitEkrani? ekran = AktifKayitEkrani;
             btnYeni.Enabled = ekran != null && ekran.YeniDestekleniyor;
-            btnDuzenle.Enabled = ekran != null && ekran.SecimVar;
-            btnSil.Enabled = ekran != null && ekran.SecimVar;
+            btnDuzenle.Enabled = ekran != null && ekran.DuzenlemeDestekleniyor && ekran.SecimVar;
+            btnSil.Enabled = ekran != null && ekran.SilmeDestekleniyor && ekran.SecimVar;
             btnYenile.Enabled = ActiveMdiChild is IKayitEkrani or OzetEkrani;
             btnExcel.Enabled = ekran != null;
+            btnPdf.Enabled = ekran != null;
             lblDurum.Caption = ActiveMdiChild?.Text ?? "Hazır";
         }
 
@@ -78,6 +87,41 @@ namespace SporSalonu.UI
         private void btnUyeler_ItemClick(object? sender, ItemClickEventArgs e)
         {
             EkraniAc<UyelerEkrani>();
+        }
+
+        private void btnUyelikler_ItemClick(object? sender, ItemClickEventArgs e)
+        {
+            EkraniAc<UyeliklerEkrani>();
+        }
+
+        private void btnGirisCikis_ItemClick(object? sender, ItemClickEventArgs e)
+        {
+            EkraniAc<GirisCikisEkrani>();
+        }
+
+        private void btnDersler_ItemClick(object? sender, ItemClickEventArgs e)
+        {
+            EkraniAc<DerslerEkrani>();
+        }
+
+        private void btnAntrenorler_ItemClick(object? sender, ItemClickEventArgs e)
+        {
+            EkraniAc<AntrenorlerEkrani>();
+        }
+
+        private void btnOlcumler_ItemClick(object? sender, ItemClickEventArgs e)
+        {
+            EkraniAc<OlcumlerEkrani>();
+        }
+
+        private void btnProgram_ItemClick(object? sender, ItemClickEventArgs e)
+        {
+            EkraniAc<ProgramEkrani>();
+        }
+
+        private void btnRaporlar_ItemClick(object? sender, ItemClickEventArgs e)
+        {
+            EkraniAc<RaporlarEkrani>();
         }
 
         private async void btnYeni_ItemClick(object? sender, ItemClickEventArgs e)
@@ -143,26 +187,40 @@ namespace SporSalonu.UI
 
         private void btnExcel_ItemClick(object? sender, ItemClickEventArgs e)
         {
+            DosyayaAktar("Excel dosyası (*.xlsx)|*.xlsx", "xlsx", (ekran, yol) => ekran.DisaAktar(yol));
+        }
+
+        private void btnPdf_ItemClick(object? sender, ItemClickEventArgs e)
+        {
+            DosyayaAktar("PDF dosyası (*.pdf)|*.pdf", "pdf", (ekran, yol) => ekran.PdfAktar(yol));
+        }
+
+        private void DosyayaAktar(string filtre, string uzanti, Action<IKayitEkrani, string> aktar)
+        {
             IKayitEkrani? ekran = AktifKayitEkrani;
             if (ekran == null)
                 return;
 
             using SaveFileDialog pencere = new SaveFileDialog
             {
-                Filter = "Excel dosyası (*.xlsx)|*.xlsx",
-                FileName = $"{ekran.Baslik}_{DateTime.Now:yyyyMMdd_HHmm}.xlsx"
+                Filter = filtre,
+                FileName = $"{ekran.Baslik}_{DateTime.Now:yyyyMMdd_HHmm}.{uzanti}"
             };
             if (pencere.ShowDialog(this) != DialogResult.OK)
                 return;
 
             try
             {
-                ekran.DisaAktar(pencere.FileName);
+                aktar(ekran, pencere.FileName);
                 lblDurum.Caption = "Kaydedildi: " + pencere.FileName;
             }
             catch (Exception hata) when (hata is System.IO.IOException or UnauthorizedAccessException)
             {
-                Mesaj.Uyari(this, "Dosya kaydedilemedi. Dosya Excel'de açıksa kapatıp tekrar deneyin.\n\n" + hata.Message);
+                Mesaj.Uyari(this, "Dosya kaydedilemedi. Dosya başka bir programda açıksa kapatıp tekrar deneyin.\n\n" + hata.Message);
+            }
+            catch (Exception hata)
+            {
+                Mesaj.Hata(this, hata);
             }
         }
     }
