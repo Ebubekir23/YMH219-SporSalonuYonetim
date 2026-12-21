@@ -53,6 +53,15 @@ namespace SporSalonu.Business.Servisler
             return girisler.VarMiAsync(g => g.UyeId == uyeId && g.CikisZamani == null);
         }
 
+        // O günün girişleri (en son giren başta)
+        public async Task<List<GirisKaydi>> GununGirisleriAsync(DateOnly gun)
+        {
+            DateTime baslangic = gun.ToDateTime(TimeOnly.MinValue);
+            DateTime bitis = baslangic.AddDays(1);
+            List<GirisKaydi> liste = await girisler.BulAsync(g => g.GirisZamani >= baslangic && g.GirisZamani < bitis);
+            return liste.OrderByDescending(g => g.GirisZamani).ToList();
+        }
+
         public Task<List<GirisKaydi>> IceridekilerAsync()
         {
             return girisler.BulAsync(g => g.CikisZamani == null);

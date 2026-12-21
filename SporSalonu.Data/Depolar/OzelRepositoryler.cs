@@ -47,6 +47,13 @@ namespace SporSalonu.Data.Depolar
                 .OrderBy(u => u.BaslangicTarihi)
                 .ToListAsync();
         }
+
+        public async Task<List<Uyelik>> TumunuDetayliGetirAsync()
+        {
+            return await Tablo.Include(u => u.Uye).Include(u => u.Paket).Include(u => u.Odemeler)
+                .OrderByDescending(u => u.BaslangicTarihi).ThenByDescending(u => u.Id)
+                .ToListAsync();
+        }
     }
 
     public class GrupDersiRepository : Repository<GrupDersi>, IGrupDersiRepository

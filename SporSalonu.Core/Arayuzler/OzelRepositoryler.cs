@@ -15,6 +15,9 @@ namespace SporSalonu.Core.Arayuzler
     {
         Task<Uyelik?> OdemeleriyleGetirAsync(int id);
         Task<List<Uyelik>> UyeninUyelikleriAsync(int uyeId);
+
+        // Üye, paket ve ödemelerle birlikte bütün üyelikler (en yeni başta)
+        Task<List<Uyelik>> TumunuDetayliGetirAsync();
     }
 
     public interface IGrupDersiRepository : IRepository<GrupDersi>

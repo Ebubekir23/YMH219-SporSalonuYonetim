@@ -34,6 +34,11 @@ namespace SporSalonu.Business.Servisler
             return uyelikler.UyeninUyelikleriAsync(uyeId);
         }
 
+        public Task<List<Uyelik>> TumunuGetirAsync()
+        {
+            return uyelikler.TumunuDetayliGetirAsync();
+        }
+
         // Üyenin süresi devam eden bir üyeliği varsa yeni paket onun bitişinden sonraki gün başlar (uzatma)
         public async Task<Uyelik> SatAsync(int uyeId, int paketId, DateOnly istenenBaslangic)
         {

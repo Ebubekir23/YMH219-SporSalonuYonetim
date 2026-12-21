@@ -145,6 +145,48 @@ namespace SporSalonu.Tests
         }
 
         [Fact]
+        public async Task GununGirisleri_YalnizcaOGunuGetirir_SonGirenBasta()
+        {
+            using SporSalonuDbContext baglam = db.YeniBaglam();
+            DateTime sabah = new DateTime(2021, 3, 15, 9, 0, 0);
+            Uye ali = await db.Servisler(baglam, sabah).Uye.EkleAsync(db.OrnekUye());
+            Uye veli = await db.Servisler(baglam, sabah).Uye.EkleAsync(db.OrnekUye("Veli", "Demir"));
+            await db.Servisler(baglam, sabah).Uyelik.SatAsync(ali.Id, AylikPaket, new DateOnly(2021, 3, 15));
+            await db.Servisler(baglam, sabah).Uyelik.SatAsync(veli.Id, AylikPaket, new DateOnly(2021, 3, 15));
+
+            await db.Servisler(baglam, sabah).Giris.GirisYapAsync(ali.Id);
+            await db.Servisler(baglam, sabah.AddHours(1)).Giris.CikisYapAsync(ali.Id);
+            await db.Servisler(baglam, sabah.AddHours(2)).Giris.GirisYapAsync(veli.Id);
+            await db.Servisler(baglam, sabah.AddHours(3)).Giris.CikisYapAsync(veli.Id);
+            await db.Servisler(baglam, sabah.Date.AddDays(1)).Giris.GirisYapAsync(ali.Id); // ertesi gün 00:00
+            await db.Servisler(baglam, sabah.Date.AddDays(1)).Giris.CikisYapAsync(ali.Id);
+
+            List<GirisKaydi> liste = await db.Servisler(baglam).Giris.GununGirisleriAsync(new DateOnly(2021, 3, 15));
+
+            Assert.Equal(new[] { veli.Id, ali.Id }, liste.Select(g => g.UyeId));
+        }
+
+        [Fact]
+        public async Task TumUyelikler_UyePaketVeOdemelerleGelir()
+        {
+            int uyelikId;
+            using (SporSalonuDbContext baglam = db.YeniBaglam())
+            {
+                var s = db.Servisler(baglam);
+                Uye uye = await s.Uye.EkleAsync(db.OrnekUye("Derya", "Koç"));
+                uyelikId = (await s.Uyelik.SatAsync(uye.Id, AylikPaket, TestVeritabani.Bugun)).Id;
+                await s.Uyelik.OdemeAlAsync(uyelikId, 500m, OdemeYontemi.Nakit);
+            }
+
+            using SporSalonuDbContext yeni = db.YeniBaglam();
+            Uyelik okunan = (await db.Servisler(yeni).Uyelik.TumunuGetirAsync()).Single(u => u.Id == uyelikId);
+
+            Assert.Equal("Derya Koç", okunan.Uye.AdSoyad);
+            Assert.Equal("Aylık", okunan.Paket.Ad);
+            Assert.Equal(700m, okunan.KalanBorc);
+        }
+
+        [Fact]
         public async Task UyeSil_UyelikGecmisiVarsa_Silinmez()
         {
             using SporSalonuDbContext baglam = db.YeniBaglam();
