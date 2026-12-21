@@ -40,7 +40,7 @@ namespace SporSalonu.UI.Ekranlar
             Gorunum.RowCellStyle += (s, e) =>
             {
                 if (e.Column.FieldName == "Durum" && Equals(e.CellValue, "Salonda"))
-                    e.Appearance.ForeColor = Color.SeaGreen;
+                    e.Appearance.ForeColor = Tema.Yesil;
             };
         }
 

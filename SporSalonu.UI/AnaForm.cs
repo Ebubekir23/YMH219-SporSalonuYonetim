@@ -29,6 +29,7 @@ namespace SporSalonu.UI
             Ikonlar.Ata(btnYenile, "icon builder/actions_refresh.svg");
             Ikonlar.Ata(btnExcel, "export/exporttoxlsx.svg");
             Ikonlar.Ata(btnOrnekVeri, "actions/open.svg");
+            Ikonlar.Ata(btnKoyuTema, "icon builder/weather_moon.svg");
         }
 
         private void AnaForm_Load(object? sender, EventArgs e)
@@ -154,6 +155,11 @@ namespace SporSalonu.UI
                 await AktifKayitEkrani.YenileAsync();
             else if (ActiveMdiChild is OzetEkrani ozet)
                 await ozet.YukleAsync();
+        }
+
+        private void btnKoyuTema_CheckedChanged(object? sender, ItemClickEventArgs e)
+        {
+            Tema.Uygula(btnKoyuTema.Checked);
         }
 
         private async void btnOrnekVeri_ItemClick(object? sender, ItemClickEventArgs e)

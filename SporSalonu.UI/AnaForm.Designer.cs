@@ -30,6 +30,7 @@ namespace SporSalonu.UI
             lblDurum = new DevExpress.XtraBars.BarStaticItem();
             lblTarih = new DevExpress.XtraBars.BarStaticItem();
             btnOrnekVeri = new DevExpress.XtraBars.BarButtonItem();
+            btnKoyuTema = new DevExpress.XtraBars.BarCheckItem();
             btnUyelikler = new DevExpress.XtraBars.BarButtonItem();
             btnPaketler = new DevExpress.XtraBars.BarButtonItem();
             btnGirisCikis = new DevExpress.XtraBars.BarButtonItem();
@@ -52,9 +53,9 @@ namespace SporSalonu.UI
             // ribbon
             //
             ribbon.ExpandCollapseItem.Id = 0;
-            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, btnOzet, btnUyeler, btnYeni, btnDuzenle, btnSil, btnYenile, btnExcel, lblDurum, lblTarih, btnOrnekVeri, btnUyelikler, btnGirisCikis, btnDersler, btnAntrenorler, btnOlcumler, btnProgram, btnRaporlar, btnPdf, btnPaketler });
+            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, btnOzet, btnUyeler, btnYeni, btnDuzenle, btnSil, btnYenile, btnExcel, lblDurum, lblTarih, btnOrnekVeri, btnUyelikler, btnGirisCikis, btnDersler, btnAntrenorler, btnOlcumler, btnProgram, btnRaporlar, btnPdf, btnPaketler, btnKoyuTema });
             ribbon.Location = new System.Drawing.Point(0, 0);
-            ribbon.MaxItemId = 20;
+            ribbon.MaxItemId = 21;
             ribbon.Name = "ribbon";
             ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { sayfaAna });
             ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
@@ -137,6 +138,14 @@ namespace SporSalonu.UI
             btnOrnekVeri.Id = 10;
             btnOrnekVeri.Name = "btnOrnekVeri";
             btnOrnekVeri.ItemClick += btnOrnekVeri_ItemClick;
+            //
+            // btnKoyuTema
+            //
+            btnKoyuTema.Caption = "Koyu tema";
+            btnKoyuTema.Id = 20;
+            btnKoyuTema.Name = "btnKoyuTema";
+            btnKoyuTema.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnKoyuTema.CheckedChanged += btnKoyuTema_CheckedChanged;
             //
             // btnUyelikler
             //
@@ -245,6 +254,7 @@ namespace SporSalonu.UI
             // grupAraclar
             //
             grupAraclar.ItemLinks.Add(btnOrnekVeri);
+            grupAraclar.ItemLinks.Add(btnKoyuTema);
             grupAraclar.Name = "grupAraclar";
             grupAraclar.Text = "Araçlar";
             //
@@ -292,6 +302,7 @@ namespace SporSalonu.UI
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupKayit;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grupAraclar;
         private DevExpress.XtraBars.BarButtonItem btnOrnekVeri;
+        private DevExpress.XtraBars.BarCheckItem btnKoyuTema;
         private DevExpress.XtraBars.Ribbon.RibbonStatusBar durumCubugu;
         private DevExpress.XtraBars.BarButtonItem btnOzet;
         private DevExpress.XtraBars.BarButtonItem btnUyeler;

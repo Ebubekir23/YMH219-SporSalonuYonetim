@@ -1,5 +1,4 @@
 using System.Globalization;
-using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
 using SporSalonu.UI.Altyapi;
 
@@ -19,7 +18,7 @@ namespace SporSalonu.UI
 
             ApplicationConfiguration.Initialize();
             WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 9.75F);
-            UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+            Tema.Uygula(false);
             DevExpress.XtraEditors.Controls.Localizer.Active = new TurkceDuzenleyiciMetinleri();
             DevExpress.XtraGrid.Localization.GridLocalizer.Active = new TurkceTabloMetinleri();
 

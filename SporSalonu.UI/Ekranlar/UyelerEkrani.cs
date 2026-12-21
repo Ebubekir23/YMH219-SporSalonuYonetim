@@ -134,7 +134,7 @@ namespace SporSalonu.UI.Ekranlar
         private void gorunum_RowStyle(object? sender, RowStyleEventArgs e)
         {
             if (gorunum.GetRow(e.RowHandle) is Uye { Aktif: false })
-                e.Appearance.ForeColor = Color.Gray;
+                e.Appearance.ForeColor = Tema.Soluk;
         }
 
         private void gorunum_FocusedRowChanged(object? sender, FocusedRowChangedEventArgs e)

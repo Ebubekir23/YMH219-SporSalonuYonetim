@@ -19,7 +19,7 @@ namespace SporSalonu.UI.Ekranlar
             Gorunum.RowStyle += (s, e) =>
             {
                 if (Gorunum.GetRow(e.RowHandle) is UyelikPaketi { Aktif: false })
-                    e.Appearance.ForeColor = Color.Gray;
+                    e.Appearance.ForeColor = Tema.Soluk;
             };
         }
 

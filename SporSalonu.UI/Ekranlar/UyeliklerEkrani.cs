@@ -59,7 +59,7 @@ namespace SporSalonu.UI.Ekranlar
             Gorunum.RowCellStyle += (s, e) =>
             {
                 if (e.Column.FieldName == "KalanBorc" && e.CellValue is decimal borc && borc > 0)
-                    e.Appearance.ForeColor = Color.Firebrick;
+                    e.Appearance.ForeColor = Tema.Kirmizi;
             };
 
             (odemeTablosu, GridView odemeler) = KucukTablo("Seçili üyeliğin ödemeleri");
