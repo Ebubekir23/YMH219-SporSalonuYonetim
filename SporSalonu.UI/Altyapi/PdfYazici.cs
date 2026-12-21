@@ -46,7 +46,7 @@ namespace SporSalonu.UI.Altyapi
             PageHeaderArea ust = new PageHeaderArea(
                 new[] { Program, baslik, DateTime.Now.ToString("dd.MM.yyyy HH:mm") }, new Font("Segoe UI", 10F, FontStyle.Bold), BrickAlignment.Center);
             PageFooterArea alt = new PageFooterArea(
-                new[] { "", "", "Sayfa [Page # of Pages #]" }, new Font("Segoe UI", 8F), BrickAlignment.Center);
+                new[] { "", "", "Sayfa [Page #]" }, new Font("Segoe UI", 8F), BrickAlignment.Center);
             baglanti.PageHeaderFooter = new PageHeaderFooter(ust, alt);
 
             baglanti.CreateDocument();
