@@ -26,5 +26,10 @@ namespace SporSalonu.UI.Altyapi
             AntrenmanHedefi.Dayaniklilik => "Dayanıklılık",
             _ => "Genel sağlık"
         };
+
+        public static string Gun(DayOfWeek gun)
+        {
+            return new System.Globalization.CultureInfo("tr-TR").DateTimeFormat.GetDayName(gun);
+        }
     }
 }

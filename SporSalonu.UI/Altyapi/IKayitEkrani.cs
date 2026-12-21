@@ -9,12 +9,15 @@ namespace SporSalonu.UI.Altyapi
         // Ekran bu işlemi desteklemiyorsa ilgili düğme pasif görünür
         bool YeniDestekleniyor { get; }
         bool SecimVar { get; }
+        bool DuzenlemeDestekleniyor { get; }
+        bool SilmeDestekleniyor { get; }
 
         Task YeniAsync();
         Task DuzenleAsync();
         Task SilAsync();
         Task YenileAsync();
         void DisaAktar(string dosyaYolu);
+        void PdfAktar(string dosyaYolu);
 
         // Seçim değişince ana form düğmeleri günceller
         event EventHandler? DurumDegisti;

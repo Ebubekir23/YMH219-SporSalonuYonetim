@@ -1,4 +1,5 @@
 using SporSalonu.Business.Servisler;
+using SporSalonu.Business.YapayZeka;
 using SporSalonu.Core.Varliklar;
 using SporSalonu.Data;
 using SporSalonu.Data.Depolar;
@@ -22,6 +23,7 @@ namespace SporSalonu.UI.Altyapi
         public GrupDersiServisi Dersler { get; }
         public OlcumServisi Olcumler { get; }
         public RaporServisi Raporlar { get; }
+        public AntrenmanProgramiServisi Programlar { get; }
 
         // saat: işlemlerin hangi tarihte yapılmış sayılacağı (örnek veri üretirken geçmiş tarihler verilir)
         public Oturum(Func<DateTime>? saat = null)
@@ -39,6 +41,7 @@ namespace SporSalonu.UI.Altyapi
             Dersler = new GrupDersiServisi(dersRepo, new Repository<DersKaydi>(baglam), antrenorRepo, uyeRepo, saat);
             Olcumler = new OlcumServisi(new Repository<Olcum>(baglam), uyeRepo, saat);
             Raporlar = new RaporServisi(new RaporRepository(baglam), saat);
+            Programlar = new AntrenmanProgramiServisi(uyeRepo, new Repository<AntrenmanProgrami>(baglam), Olcumler, new AyarliGemini(), saat);
         }
 
         public void Dispose()
