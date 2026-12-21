@@ -129,6 +129,10 @@ dotnet test
 
 `.env` ve `appsettings.json` dosyaları parola ve API anahtarı içerdiği için repoya yüklenmez.
 
+## Proje Raporu
+
+[PDF](docs/rapor/250541051_NTP_Proje_Raporu.pdf) · [Word](docs/rapor/250541051_NTP_Proje_Raporu.docx)
+
 ## Geliştirici
 
 Ebubekir Yılmaz – 250541051
