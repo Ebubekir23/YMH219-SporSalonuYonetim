@@ -31,6 +31,7 @@ namespace SporSalonu.UI
             lblTarih = new DevExpress.XtraBars.BarStaticItem();
             btnOrnekVeri = new DevExpress.XtraBars.BarButtonItem();
             btnUyelikler = new DevExpress.XtraBars.BarButtonItem();
+            btnPaketler = new DevExpress.XtraBars.BarButtonItem();
             btnGirisCikis = new DevExpress.XtraBars.BarButtonItem();
             btnDersler = new DevExpress.XtraBars.BarButtonItem();
             btnAntrenorler = new DevExpress.XtraBars.BarButtonItem();
@@ -51,9 +52,9 @@ namespace SporSalonu.UI
             // ribbon
             //
             ribbon.ExpandCollapseItem.Id = 0;
-            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, btnOzet, btnUyeler, btnYeni, btnDuzenle, btnSil, btnYenile, btnExcel, lblDurum, lblTarih, btnOrnekVeri, btnUyelikler, btnGirisCikis, btnDersler, btnAntrenorler, btnOlcumler, btnProgram, btnRaporlar, btnPdf });
+            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, btnOzet, btnUyeler, btnYeni, btnDuzenle, btnSil, btnYenile, btnExcel, lblDurum, lblTarih, btnOrnekVeri, btnUyelikler, btnGirisCikis, btnDersler, btnAntrenorler, btnOlcumler, btnProgram, btnRaporlar, btnPdf, btnPaketler });
             ribbon.Location = new System.Drawing.Point(0, 0);
-            ribbon.MaxItemId = 19;
+            ribbon.MaxItemId = 20;
             ribbon.Name = "ribbon";
             ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { sayfaAna });
             ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
@@ -145,6 +146,14 @@ namespace SporSalonu.UI
             btnUyelikler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnUyelikler.ItemClick += btnUyelikler_ItemClick;
             //
+            // btnPaketler
+            //
+            btnPaketler.Caption = "Paketler";
+            btnPaketler.Id = 19;
+            btnPaketler.Name = "btnPaketler";
+            btnPaketler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnPaketler.ItemClick += btnPaketler_ItemClick;
+            //
             // btnGirisCikis
             //
             btnGirisCikis.Caption = "Giriş / çıkış";
@@ -212,6 +221,7 @@ namespace SporSalonu.UI
             grupEkranlar.ItemLinks.Add(btnOzet);
             grupEkranlar.ItemLinks.Add(btnUyeler);
             grupEkranlar.ItemLinks.Add(btnUyelikler);
+            grupEkranlar.ItemLinks.Add(btnPaketler);
             grupEkranlar.ItemLinks.Add(btnGirisCikis);
             grupEkranlar.ItemLinks.Add(btnDersler);
             grupEkranlar.ItemLinks.Add(btnAntrenorler);
@@ -291,6 +301,7 @@ namespace SporSalonu.UI
         private DevExpress.XtraBars.BarButtonItem btnYenile;
         private DevExpress.XtraBars.BarButtonItem btnExcel;
         private DevExpress.XtraBars.BarButtonItem btnUyelikler;
+        private DevExpress.XtraBars.BarButtonItem btnPaketler;
         private DevExpress.XtraBars.BarButtonItem btnGirisCikis;
         private DevExpress.XtraBars.BarButtonItem btnDersler;
         private DevExpress.XtraBars.BarButtonItem btnAntrenorler;

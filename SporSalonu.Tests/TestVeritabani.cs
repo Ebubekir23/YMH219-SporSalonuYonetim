@@ -81,6 +81,7 @@ namespace SporSalonu.Tests
     {
         public UyeServisi Uye { get; }
         public UyelikServisi Uyelik { get; }
+        public PaketServisi Paket { get; }
         public GirisServisi Giris { get; }
         public AntrenorServisi Antrenor { get; }
         public GrupDersiServisi Ders { get; }
@@ -95,6 +96,7 @@ namespace SporSalonu.Tests
 
             Uye = new UyeServisi(uyeler, saat);
             Uyelik = new UyelikServisi(uyeler, new UyelikRepository(baglam), new Repository<UyelikPaketi>(baglam), new Repository<Odeme>(baglam), saat);
+            Paket = new PaketServisi(new Repository<UyelikPaketi>(baglam), new UyelikRepository(baglam));
             Giris = new GirisServisi(uyeler, new Repository<GirisKaydi>(baglam), saat);
             Antrenor = new AntrenorServisi(antrenorler, dersler, saat);
             Ders = new GrupDersiServisi(dersler, new Repository<DersKaydi>(baglam), antrenorler, uyeler, saat);

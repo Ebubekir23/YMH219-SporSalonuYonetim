@@ -18,6 +18,7 @@ namespace SporSalonu.UI.Altyapi
 
         public UyeServisi Uyeler { get; }
         public UyelikServisi Uyelikler { get; }
+        public PaketServisi Paketler { get; }
         public GirisServisi Girisler { get; }
         public AntrenorServisi Antrenorler { get; }
         public GrupDersiServisi Dersler { get; }
@@ -36,6 +37,7 @@ namespace SporSalonu.UI.Altyapi
 
             Uyeler = new UyeServisi(uyeRepo, saat);
             Uyelikler = new UyelikServisi(uyeRepo, new UyelikRepository(baglam), new Repository<UyelikPaketi>(baglam), new Repository<Odeme>(baglam), saat);
+            Paketler = new PaketServisi(new Repository<UyelikPaketi>(baglam), new UyelikRepository(baglam));
             Girisler = new GirisServisi(uyeRepo, new Repository<GirisKaydi>(baglam), saat);
             Antrenorler = new AntrenorServisi(antrenorRepo, dersRepo, saat);
             Dersler = new GrupDersiServisi(dersRepo, new Repository<DersKaydi>(baglam), antrenorRepo, uyeRepo, saat);

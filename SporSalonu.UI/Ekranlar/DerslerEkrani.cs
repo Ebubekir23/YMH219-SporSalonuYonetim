@@ -142,7 +142,7 @@ namespace SporSalonu.UI.Ekranlar
             dersId = ders?.Id ?? 0;
             DayOfWeek[] gunler = { DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday };
 
-            txtAd = Alan("Ders adı", Kutular.Metin(100));
+            txtAd = Alan("Ders adı", Kutular.Metin(50));
             txtAd.Text = ders?.Ad ?? "";
             cmbAntrenor = Alan("Antrenör", Kutular.Secenek(antrenorler.Select(a => ($"{a.AdSoyad} ({a.Uzmanlik})", a.Id)), ders?.AntrenorId ?? 0));
             cmbGun = Alan("Gün", Kutular.Secenek(gunler.Select(g => (Metinler.Gun(g), g)), ders?.Gun ?? DayOfWeek.Monday));

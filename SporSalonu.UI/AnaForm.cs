@@ -15,6 +15,7 @@ namespace SporSalonu.UI
             Ikonlar.Ata(btnOzet, "business objects/bo_dashboard.svg");
             Ikonlar.Ata(btnUyeler, "outlook inspired/customers.svg");
             Ikonlar.Ata(btnUyelikler, "icon builder/business_creditcard.svg");
+            Ikonlar.Ata(btnPaketler, "business objects/bo_price.svg");
             Ikonlar.Ata(btnGirisCikis, "icon builder/actions_clock.svg");
             Ikonlar.Ata(btnDersler, "scheduling/calendar.svg");
             Ikonlar.Ata(btnAntrenorler, "outlook inspired/employees.svg");
@@ -92,6 +93,11 @@ namespace SporSalonu.UI
         private void btnUyelikler_ItemClick(object? sender, ItemClickEventArgs e)
         {
             EkraniAc<UyeliklerEkrani>();
+        }
+
+        private void btnPaketler_ItemClick(object? sender, ItemClickEventArgs e)
+        {
+            EkraniAc<PaketlerEkrani>();
         }
 
         private void btnGirisCikis_ItemClick(object? sender, ItemClickEventArgs e)

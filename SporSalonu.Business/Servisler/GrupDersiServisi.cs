@@ -101,7 +101,7 @@ namespace SporSalonu.Business.Servisler
 
         private async Task DogrulaAsync(GrupDersi ders)
         {
-            ders.Ad = Dogrulayici.ZorunluMetin(ders.Ad, "Ders adı", 100);
+            ders.Ad = Dogrulayici.ZorunluMetin(ders.Ad, "Ders adı", 50);
 
             if (ders.SureDakika < 15 || ders.SureDakika > 180)
                 throw new DogrulamaHatasi("Süre", "Ders süresi 15 ile 180 dakika arasında olmalı.");
