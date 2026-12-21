@@ -9,7 +9,7 @@ Nesne Tabanlı Programlama (YMH 219) dönem projesi. Spor salonunun üye, üyeli
 - C# / .NET 10, Visual Studio 2026
 - Arayüz: Windows Forms + DevExpress (eklenecek)
 - Veritabanı: PostgreSQL 17 (Docker), Entity Framework Core 10 + Npgsql
-- Yapay zekâ: Google Gemini API (`gemini-2.5-flash`, REST `generateContent`)
+- Yapay zekâ: Google Gemini API (`gemini-3.5-flash-lite`, REST `generateContent`)
 
 ## Proje Yapısı
 

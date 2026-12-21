@@ -57,13 +57,13 @@ namespace SporSalonu.Tests
         public async Task Istek_AnahtarBasliktaGider_ParcalarBirlestirilir()
         {
             SahteHttp http = new SahteHttp(BasariliCevap);
-            GeminiIstemcisi istemci = new GeminiIstemcisi("test-anahtari", "gemini-2.5-flash", new HttpClient(http));
+            GeminiIstemcisi istemci = new GeminiIstemcisi("test-anahtari", "gemini-3.5-flash-lite", new HttpClient(http));
 
             string metin = await istemci.MetinUretAsync("sen antrenörsün", "program yaz");
 
             Assert.Equal("1. Gün - Bacak\n- Squat: 3 x 10", metin);
             Assert.Equal(HttpMethod.Post, http.Istek!.Method);
-            Assert.EndsWith("/v1beta/models/gemini-2.5-flash:generateContent", http.Istek.RequestUri!.AbsoluteUri);
+            Assert.EndsWith("/v1beta/models/gemini-3.5-flash-lite:generateContent", http.Istek.RequestUri!.AbsoluteUri);
             Assert.DoesNotContain("test-anahtari", http.Istek.RequestUri.AbsoluteUri); // anahtar adreste görünmez
             Assert.Equal("test-anahtari", http.Istek.Headers.GetValues("x-goog-api-key").Single());
             Assert.Contains("\"systemInstruction\"", http.IstekGovdesi);
@@ -87,7 +87,7 @@ namespace SporSalonu.Tests
         [InlineData(HttpStatusCode.ServiceUnavailable, "", "yanıt veremiyor")]
         public async Task HataKodlari_TurkceMesajaCevrilir(HttpStatusCode kod, string govde, string beklenen)
         {
-            GeminiIstemcisi istemci = new GeminiIstemcisi("anahtar", http: new HttpClient(new SahteHttp(govde, kod)));
+            GeminiIstemcisi istemci = new GeminiIstemcisi("anahtar", http: new HttpClient(new SahteHttp(govde, kod)), tekrarBekleme: TimeSpan.Zero);
 
             YapayZekaHatasi hata = await Assert.ThrowsAsync<YapayZekaHatasi>(() => istemci.MetinUretAsync("a", "b"));
 
@@ -102,6 +102,34 @@ namespace SporSalonu.Tests
         {
             YapayZekaHatasi hata = Assert.Throws<YapayZekaHatasi>(() => GeminiIstemcisi.CevabiCozumle(json));
             Assert.Contains(beklenen, hata.Message);
+        }
+
+        // İlk cevaplar 503, sonuncusu başarılı
+        private class YogunSunucu : HttpMessageHandler
+        {
+            public int IstekSayisi { get; private set; }
+
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage istek, CancellationToken iptal)
+            {
+                IstekSayisi++;
+                bool basarili = IstekSayisi == 3;
+                return Task.FromResult(new HttpResponseMessage(basarili ? HttpStatusCode.OK : HttpStatusCode.ServiceUnavailable)
+                {
+                    Content = new StringContent(basarili ? BasariliCevap : "{}")
+                });
+            }
+        }
+
+        [Fact]
+        public async Task SunucuYogunsa_TekrarDener()
+        {
+            YogunSunucu sunucu = new YogunSunucu();
+            GeminiIstemcisi istemci = new GeminiIstemcisi("anahtar", http: new HttpClient(sunucu), tekrarBekleme: TimeSpan.Zero);
+
+            string metin = await istemci.MetinUretAsync("rol", "istem");
+
+            Assert.NotEmpty(metin);
+            Assert.Equal(3, sunucu.IstekSayisi);
         }
     }
 

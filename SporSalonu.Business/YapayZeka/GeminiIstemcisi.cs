@@ -17,22 +17,26 @@ namespace SporSalonu.Business.YapayZeka
         private readonly string apiAnahtari;
         private readonly string model;
         private readonly TimeSpan zamanAsimi;
+        private readonly TimeSpan tekrarBekleme;
+        private const int EnFazlaDeneme = 3;
 
         public string Ad
         {
             get { return $"Google Gemini ({model})"; }
         }
 
-        public GeminiIstemcisi(string? apiAnahtari, string? model = null, HttpClient? http = null, TimeSpan? zamanAsimi = null)
+        public GeminiIstemcisi(string? apiAnahtari, string? model = null, HttpClient? http = null, TimeSpan? zamanAsimi = null,
+            TimeSpan? tekrarBekleme = null)
         {
             if (string.IsNullOrWhiteSpace(apiAnahtari) || apiAnahtari.Contains("BURAYA", StringComparison.OrdinalIgnoreCase))
                 throw new YapayZekaHatasi("Gemini API anahtarı ayarlanmamış. appsettings.json dosyasındaki Gemini:ApiKey alanına anahtarınızı yazın.");
 
             this.apiAnahtari = apiAnahtari.Trim();
-            this.model = string.IsNullOrWhiteSpace(model) ? "gemini-2.5-flash" : model.Trim();
+            this.model = string.IsNullOrWhiteSpace(model) ? "gemini-3.5-flash-lite" : model.Trim();
             this.http = http ?? new HttpClient();
             this.http.BaseAddress ??= new Uri(AdresKoku);
             this.zamanAsimi = zamanAsimi ?? TimeSpan.FromSeconds(60);
+            this.tekrarBekleme = tekrarBekleme ?? TimeSpan.FromSeconds(2);
         }
 
         public async Task<string> MetinUretAsync(string sistemTalimati, string istem, CancellationToken iptal = default)
@@ -45,12 +49,8 @@ namespace SporSalonu.Business.YapayZeka
                     ["role"] = "user",
                     ["parts"] = new JsonArray(new JsonObject { ["text"] = istem })
                 }),
-                ["generationConfig"] = new JsonObject { ["temperature"] = 0.7, ["maxOutputTokens"] = 4096 }
+                ["generationConfig"] = new JsonObject { ["maxOutputTokens"] = 4096 }
             };
-
-            using HttpRequestMessage istek = new HttpRequestMessage(HttpMethod.Post, $"models/{model}:generateContent");
-            istek.Headers.Add("x-goog-api-key", apiAnahtari); // anahtar adreste değil başlıkta gider
-            istek.Content = new StringContent(govde.ToJsonString(), Encoding.UTF8, "application/json");
 
             using CancellationTokenSource sure = CancellationTokenSource.CreateLinkedTokenSource(iptal);
             sure.CancelAfter(zamanAsimi);
@@ -59,9 +59,14 @@ namespace SporSalonu.Business.YapayZeka
             HttpStatusCode kod;
             try
             {
-                using HttpResponseMessage cevap = await http.SendAsync(istek, sure.Token);
-                kod = cevap.StatusCode;
-                json = await cevap.Content.ReadAsStringAsync(sure.Token);
+                (kod, json) = await GonderAsync(govde.ToJsonString(), sure.Token);
+
+                // Sunucu yoğunken (5xx) kısa süre sonra genellikle cevap verir; kullanıcıya hata göstermeden tekrar denenir
+                for (int deneme = 1; deneme < EnFazlaDeneme && (int)kod >= 500; deneme++)
+                {
+                    await Task.Delay(tekrarBekleme * deneme, sure.Token);
+                    (kod, json) = await GonderAsync(govde.ToJsonString(), sure.Token);
+                }
             }
             catch (OperationCanceledException) when (iptal.IsCancellationRequested)
             {
@@ -80,6 +85,16 @@ namespace SporSalonu.Business.YapayZeka
                 throw new YapayZekaHatasi(HataMesaji(kod, json));
 
             return CevabiCozumle(json);
+        }
+
+        private async Task<(HttpStatusCode Kod, string Json)> GonderAsync(string govde, CancellationToken iptal)
+        {
+            using HttpRequestMessage istek = new HttpRequestMessage(HttpMethod.Post, $"models/{model}:generateContent");
+            istek.Headers.Add("x-goog-api-key", apiAnahtari); // anahtar adreste değil başlıkta gider
+            istek.Content = new StringContent(govde, Encoding.UTF8, "application/json");
+
+            using HttpResponseMessage cevap = await http.SendAsync(istek, iptal);
+            return (cevap.StatusCode, await cevap.Content.ReadAsStringAsync(iptal));
         }
 
         public static string CevabiCozumle(string json)
